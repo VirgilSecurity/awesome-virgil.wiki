@@ -36,8 +36,8 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 - [Virgil Pass] (https://github.com/VirgilSecurity/express-virgil-passwordless)
 - Virgil Sync
 
-# License
+# <a name="head5"></a>License
 BSD 3-Clause. See [LICENSE](https://github.com/VirgilSecurity/virgil/blob/master/LICENSE) for details.
 
-# Contacts
+# <a name="head6"></a>Contacts
 Email: support@virgilsecurity.com
