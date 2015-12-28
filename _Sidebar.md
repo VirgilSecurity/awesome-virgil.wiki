@@ -6,7 +6,7 @@
  - [Node.js] (https://github.com/VirgilSecurity/virgil/tree/master/node)
  - [PHP] (https://github.com/VirgilSecurity/virgil/tree/master/php)
  - [Objective-C/Swift] (https://github.com/VirgilSecurity/virgil/tree/master/objective-c-swift)
- - [Virgil Android] (https://github.com/VirgilSecurity/virgil-android)
+ - [Android] (https://github.com/VirgilSecurity/virgil-android)
 * [Use cases](https://github.com/VirgilSecurity/virgil/wiki#head4)
  - [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
  - [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
