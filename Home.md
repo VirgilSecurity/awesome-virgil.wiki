@@ -26,7 +26,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 # <a name="head 7"></a>Virgil Services
 - [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-Service)
-- [Public Keys Service]
+- Public Keys Service
 
 # <a name="head4"></a>Use cases
 1. [Passwordless authentication](https://github.com/TempOrganization/wiki/wiki/Passwordless-authentication)
