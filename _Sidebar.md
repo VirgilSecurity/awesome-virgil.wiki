@@ -8,8 +8,8 @@
  - [Objective-C/Swift] (https://github.com/VirgilSecurity/virgil/tree/master/objective-c-swift)
  - [Android] (https://github.com/VirgilSecurity/virgil-android)
 * [Virgil Services](https://github.com/VirgilSecurity/virgil/wiki#head7)
-- [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-Service)
-- Public Keys Service
+ - [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-Service)
+ - Public Keys Service
 * [Use cases](https://github.com/VirgilSecurity/virgil/wiki#head4)
  - [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
  - [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
