@@ -37,8 +37,3 @@ Run database migrations.
 ```shell
 php artisan migrate
 ```
-
-## API Versions
-
-* [VirgilKeyRing V1](https://github.com/ddain/VirgilKeyRing/blob/docs/README_v1.md)
-* [VirgilKeyRing V2](https://github.com/ddain/VirgilKeyRing/blob/docs/README_v2.md)
