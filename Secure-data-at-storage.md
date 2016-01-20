@@ -1,5 +1,7 @@
 # Secure data at storage
-User needs a secure online data storage.
+User wants a secure online data storage.
+
+![SecureStorage](https://github.com/VirgilSecurity/virgil/blob/master/images/SecureStorage.png)
 
 - User creates a Virgil account with a pair of asymmetric keys:
  - public key on Virgil cloud in Keys service;
