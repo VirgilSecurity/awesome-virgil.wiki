@@ -24,7 +24,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 [Virgil Android] (https://github.com/VirgilSecurity/virgil-android)
 
-# <a name="head 7"></a>Virgil Services
+# <a name="head7"></a>Virgil Services
 - [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
 - [Public Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
 
