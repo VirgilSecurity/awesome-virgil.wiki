@@ -29,11 +29,11 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 - [Public Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
 
 # <a name="head4"></a>Use cases
-1. [Passwordless authentication](https://github.com/TempOrganization/wiki/wiki/Passwordless-authentication)
-- [Verification](https://github.com/TempOrganization/wiki/wiki/Verify-data)
-- [Secure data at transport](https://github.com/TempOrganization/wiki/wiki/Secure-data-at-transport)
-- [Secure data at storage](https://github.com/TempOrganization/wiki/wiki/Secure-data-at-storage)
-- [IP messaging](https://github.com/TempOrganization/wiki/wiki/IP-messaging)
+1. [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
+- [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
+- [Secure data at transport](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-transport)
+- [Secure data at storage](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-storage)
+- [IP messaging](https://github.com/VirgilSecurity/virgil/wiki/IP-messaging)
 
 # <a name="head2"></a>Virgil Apps
 1. [Virgil Mail] (https://github.com/VirgilSecurity/virgil-mail)
