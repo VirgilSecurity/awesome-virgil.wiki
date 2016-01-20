@@ -10,6 +10,7 @@
 * [Virgil Services](https://github.com/VirgilSecurity/virgil/wiki#head7)
  - [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
  - [Public Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
+ - [Identity Service](https://github.com/VirgilSecurity/virgil/wiki/Identity-Service)
 * [Use cases](https://github.com/VirgilSecurity/virgil/wiki#head4)
  - [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
  - [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
