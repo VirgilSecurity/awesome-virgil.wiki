@@ -1,5 +1,7 @@
 # Secure data at transport
-Users need to exchange important data (text, audio, video, etc.) without any risks. 
+Users want to exchange important data (text, audio, video, etc.) without any risks. 
+
+![SecureTransport](https://github.com/VirgilSecurity/virgil/blob/master/images/SecureTransport.png)
 
 #### Sender and recipient create Virgil accounts with a pair of asymmetric keys:
 
