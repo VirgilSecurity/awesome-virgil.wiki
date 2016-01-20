@@ -2,6 +2,8 @@
 
 A developer needs to implement passwordless registration and authentication into a system.
 
+![PasswordlessAuth](https://github.com/VirgilSecurity/virgil/blob/master/images/PasswordlessAuth.png)
+
 - An app receives permission to authorize users with Virgil account.
 - A public key is generated for new users in Keys service to further access the system without a password.
 - The app requests authorization from Virgil Security when users logs into the system without a password.
