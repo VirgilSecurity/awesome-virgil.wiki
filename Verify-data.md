@@ -1,6 +1,8 @@
 # Verify data
 
-Recipient needs to make sure that received data has been sent from a secure source and hasn’t been changed during transport.
+Recipient wants to make sure that received data has been sent from a secure source and hasn’t been changed during transport.
+
+![Verify](https://github.com/VirgilSecurity/virgil/blob/master/images/VerifyUseCase.png)
 
 #### Sender and recipient create Virgil accounts with a pair of asymmetric keys:
 
