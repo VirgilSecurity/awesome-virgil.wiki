@@ -15,7 +15,7 @@
  - [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
  - [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
  - [Secure data at transport](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-transport)
- - [Secure data at storage](https://github.com/VirgilSecurity/virgil/wiki/Editing-Secure-data-at-storage)
+ - [Secure data at storage](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-storage)
  - [IP messaging](https://github.com/VirgilSecurity/virgil/wiki/IP-messaging)
 * [Virgil Apps](https://github.com/VirgilSecurity/virgil/wiki#head2)
  - [Virgil Mail](https://github.com/VirgilSecurity/virgil-mail)
