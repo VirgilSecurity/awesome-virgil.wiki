@@ -1,6 +1,6 @@
 ![Logo](https://raw.githubusercontent.com/VirgilSecurity/virgil-net/master/logo.png)
 
-### [Developers Docs](#head3) | [Use cases](#head4) | [Virgil Apps](#head2)
+### [Developers Docs](#head3)| [Virgil Services](#head7) | [Use cases](#head4)  | [Virgil Apps](#head2)
 
 
 Virgil is a stack of security libraries (ECIES with Crypto Agility wrapped in Virgil Cryptogram) and all the necessary infrastructure to enable seamless, end-to-end encryption for any application, platform or device. See below for currently available languages and platforms. Get in touch with us to get preview access to our key infrastructure.
@@ -25,8 +25,8 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 [Virgil Android] (https://github.com/VirgilSecurity/virgil-android)
 
 # <a name="head 7"></a>Virgil Services
-- [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-Service)
-- Public Keys Service
+- [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
+- [Public Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
 
 # <a name="head4"></a>Use cases
 1. [Passwordless authentication](https://github.com/TempOrganization/wiki/wiki/Passwordless-authentication)
