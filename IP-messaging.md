@@ -1,5 +1,6 @@
 # IP messaging
-A group of users needs to exchange text messages in a secure chat.
+A group of users want to exchange text messages in a secure chat.
+![IPMesUseCase](https://github.com/VirgilSecurity/virgil/blob/master/images/IPMessagingUseCase.png)
 
 #### Chat participants create Virgil accounts with a pair of asymmetric keys:
  - public key on Virgil cloud in Keys service;
