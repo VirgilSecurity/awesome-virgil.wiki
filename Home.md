@@ -10,7 +10,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 # <a name="head3"></a>Developers Docs
 
-[C/C++] (https://github.com/VirgilSecurity/virgil/tree/master/c-cpp)
+[Virgil Entities](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Entities)
 
 [.NET/C#] (https://github.com/VirgilSecurity/virgil/tree/master/dot-net-csharp)
 
@@ -30,14 +30,14 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 - [Identity Service](https://github.com/VirgilSecurity/virgil/wiki/Identity-Service)
 
 # <a name="head4"></a>Use cases
-1. [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
+- [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
 - [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
 - [Secure data at transport](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-transport)
 - [Secure data at storage](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-storage)
 - [IP messaging](https://github.com/VirgilSecurity/virgil/wiki/IP-messaging)
 
 # <a name="head2"></a>Virgil Apps
-1. [Virgil Mail] (https://github.com/VirgilSecurity/virgil-mail)
+- [Virgil Mail] (https://github.com/VirgilSecurity/virgil-mail)
 - [Virgil Pass] (https://github.com/VirgilSecurity/express-virgil-passwordless)
 - Virgil Sync
 
