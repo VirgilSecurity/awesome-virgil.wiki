@@ -1,5 +1,6 @@
 * [Home](https://github.com/VirgilSecurity/virgil/wiki)
 * [Developers Docs](https://github.com/VirgilSecurity/virgil/wiki#head3)
+ - [Virgil Entities](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Entities)
  - [C/C++] (https://github.com/VirgilSecurity/virgil/tree/master/c-cpp)
  - [.NET/C#] (https://github.com/VirgilSecurity/virgil/tree/master/dot-net-csharp)
  - [Javascript] (https://github.com/VirgilSecurity/virgil/tree/master/javascript)
