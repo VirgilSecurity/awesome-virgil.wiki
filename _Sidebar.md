@@ -18,7 +18,7 @@
  - [Secure data at transport](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-transport)
  - [Secure data at storage](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-storage)
  - [IP messaging](https://github.com/VirgilSecurity/virgil/wiki/IP-messaging)
-* [Virgil Apps](https://github.com/VirgilSecurity/virgil/wiki#head2)
+* [Virgil Demos](https://github.com/VirgilSecurity/virgil/wiki#head2)
  - [Virgil Mail](https://github.com/VirgilSecurity/virgil-mail)
  - [Virgil Pass](https://github.com/VirgilSecurity/express-virgil-passwordless)
  - Virgil Sync
