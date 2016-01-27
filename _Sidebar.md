@@ -2,7 +2,7 @@
 * [Developers Docs](https://github.com/VirgilSecurity/virgil/wiki#head3)
  - [Virgil Entities](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Entities)
  - [.NET/C#] (https://github.com/VirgilSecurity/virgil/tree/master/dot-net-csharp)
- - [Javascript] (https://github.com/VirgilSecurity/virgil/tree/master/javascript)
+ - [Javascript/Node.js] (https://github.com/VirgilSecurity/virgil/tree/master/javascript)
  - [C/C++] (https://github.com/VirgilSecurity/virgil/tree/master/c-cpp) 
  - [PHP] (https://github.com/VirgilSecurity/virgil/tree/master/php)
  - [Objective-C/Swift] (https://github.com/VirgilSecurity/virgil/tree/master/objective-c-swift)
