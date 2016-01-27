@@ -14,9 +14,9 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 [.NET/C#] (https://github.com/VirgilSecurity/virgil/tree/master/dot-net-csharp)
 
-[Javascript] (https://github.com/VirgilSecurity/virgil/tree/master/javascript)
+[Javascript/Node.js] (https://github.com/VirgilSecurity/virgil/tree/master/javascript)
 
-[Node.js] (https://github.com/VirgilSecurity/virgil/tree/master/node)
+[C/C++](https://github.com/VirgilSecurity/virgil/tree/master/c-cpp)
 
 [PHP] (https://github.com/VirgilSecurity/virgil/tree/master/php)
 
