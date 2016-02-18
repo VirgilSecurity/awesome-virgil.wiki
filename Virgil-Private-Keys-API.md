@@ -42,7 +42,7 @@ BASE64_ENCODED_REQUEST = BASE64_ENCODE(ENCODED_REQUEST)
 * **BASE64_ENCODE** - native BASE64_ENCODE function.
 * **BASE64_ENCODED_REQUEST** - base64 encoded result of a secure request to the Private Keys Service.
 
-You should do all these steps and provide a secure encoded request for any of Private Keys Service endpoints in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used these steps will be produced in the background of the SDK. The end result of this algoritm will be an encoded string:
+You should do all these steps and provide a secure base64 encoded request for any of Private Keys Service endpoints in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used, these steps will be produced in the background of the SDK. The end result of this algoritm will be a base64 encoded string:
 
 ```
 MIIB6wIBADCCAeQGCSqGSIb3DQEHA6CCAdUwggHRAgECMYIBnjCCAZoCAQKgJgQkNDU0YTQ3ZGQtZDJmMC00MzIzLTg4N2ItOWU3NmVmYzI0OGRjMBQGByqGSM49AgEGCSskAwMCCAEBDQSCAVUwggFRAgEAMIGbMBQGByqGSM49AgEGCSskAwMCCAEBDQOBggAEX+l2XvD08lsbLvmgb1Nn/2wWuj+riGvJOhC2v6ZFMzF893EpJI+6hWJfRi7LqOQmuLCDZNb1y0x7zjqYhlTPFScUYxsQyQJl0KNfM0XO4gegagUq1dfZBXRQWnebfS8tzWqA/FYmDNT1b0ssp4s6D4Ul0yp7XE8O26HjhETdxq4wGAYHKIGMcQIFATANBglghkgBZQMEAgIFADBBMA0GCWCGSAFlAwQCAgUABDCQgREpvGDc3zITXCzE1FhWpVcdSpnas1d386dMm4kq6qtyg3XUt6rVJnTkkW6BC5wwUTAdBglghkgBZQMEASoEEMk96Vpu7QtgAqC6hTfbQm4EMNZGmI7EwcBbM5scE37/0A+W3LhZR3Y5p0iY9l1cPe1iwI4PE6IKMMV3aV9QmoQS2DAqBgkqhkiG9w0BBwEwHQYJYIZIAWUDBAEqBBByDXwSlLfbrbG4KSbPbBIuVAex908PZ4/KCcskqHu5S3lEFgSFC520mjzb1QEETVpFGijy1hMmmHnFUCdKAOwfankTVXMwCK3FxW4yAHpGiqM/5eeIO025HGIDzSG27hSII/XWcjlS5u+ICh55fcxZOlX3UTWlaJU2POOIRC6r4z1JG7iAmaJJZzaBEWKC6KyE7m43C7wqvyYGu8lywIuMeyXU5F6T1EUgyoXHbdz1Sg==
@@ -52,7 +52,7 @@ Further in the text request data will be presented in unencrypted form for a cor
 
 ## Response decryption
 
-Some of the responses from the Private Keys Service are encrypted to prevent any man in the middle attack. `Response_password` is used for response encoding. Please follow the rules to decrypt the encoded response :
+Some of the responses from the Private Keys Service are encrypted to prevent any man in the middle attack. `Response_password` is used for response encryption. Please follow the rules to decrypt the encrypted response :
 
 ```
 BASE64_ENCODED_REQUEST = "BASE64-ENCODED-REQUEST-STRING"
@@ -70,7 +70,7 @@ ORIGINAL_REQUEST = JSON_DECODE(DECODED_JSON_REQUEST)
 * **JSON_DECODE** - native JSON_DECODE function.
 * **ORIGINAL_REQUEST** - original response.
 
-You should do all these steps to decrypt an encrypted response in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used these steps will be produced in the background of the SDK. The end result of this algoritm will be a decoded response:
+You should do all these steps to decrypt an encrypted response in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used, these steps will be produced in the background of the SDK. The end result of this algoritm will be a decrypted response:
 
 ```
 [parameter_1 => parameter_1_value, parameter_2 => parameter_2_value]
@@ -246,7 +246,7 @@ Additional information about the error is returned as a JSON-object like:
 
 **`Request Validation errors.`**
 ```html
-20000 - Request wrongly encoded.
+20000 - Request wrongly encrypted.
 20010 - Request JSON invalid.
 20020 - Request 'response_password' parameter invalid.
 ```
@@ -319,4 +319,3 @@ X-VIRGIL-ACCESS-TOKEN: { YOUR_ACCESS_TOKEN }
 #Appendix E. response_password
 
 Is used to encrypt a response from the Private Keys Service. 
-
