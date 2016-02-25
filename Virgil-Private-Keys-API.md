@@ -17,7 +17,7 @@
 1. Make sure that you have registered and confirmed your account for the Public Keys Service.
 2. Make sure that you have a public/private key pair and you have already uploaded the public key to the Public Keys Service.
 3. Make sure that you have your private key on local machine.
-4. Make sure that you have registered an application at [Virgil Security, Inc](https://virgilsecurity.com/account/signup).
+4. Make sure that you have registered an application at [Virgil Security, Inc](https://developer.virgilsecurity.com/account/signup).
 5. Use Virgil Crypto Library to correctly generate a value for `X-VIRGIL-REQUEST-SIGN` header parameter. For more information please check [Appendix B. X-VIRGIL-REQUEST-SIGN](#appendix-b-x-virgil-request-sign) section.
 
 ## Request encryption
