@@ -6,7 +6,7 @@
     * [POST /private-key](#post-private-key)
     * [POST /private-key/actions/grab](#post-private-keyactionsgrab)
     * [POST /private-key/actions/delete](#post-private-keyactionsdelete)
-* [Appendix A. Repsonses](#appendix-a-responses)
+* [Appendix A. Responses](#appendix-a-responses)
 * [Appendix B. X-VIRGIL-REQUEST-SIGN](#appendix-b-x-virgil-request-sign)
 * [Appendix C. X-VIRGIL-REQUEST-ID](#appendix-c-x-virgil-request-id)
 * [Appendix D. X-VIRGIL-ACCESS-TOKEN](#appendix-d-x-virgil-access-token)
@@ -16,7 +16,7 @@
 
 1. Make sure that you have registered and confirmed your account for the Public Keys Service.
 2. Make sure that you have a public/private key pair and you have already uploaded the public key to the Public Keys Service.
-3. Make sure that you have your private key on local machine.
+3. Make sure that you have your private key on the local machine.
 4. Make sure that you have registered an application at [Virgil Security, Inc](https://developer.virgilsecurity.com/account/signup).
 5. Use Virgil Crypto Library to correctly generate a value for `X-VIRGIL-REQUEST-SIGN` header parameter. For more information please check [Appendix B. X-VIRGIL-REQUEST-SIGN](#appendix-b-x-virgil-request-sign) section.
 
@@ -35,14 +35,14 @@ BASE64_ENCODED_REQUEST = BASE64_ENCODE(ENCODED_REQUEST)
 * **REQUEST_PARAMETERS** - the list of Request parameters.
 * **JSON_REQUEST** - Request parameters int JSON format.
 * **JSON_ENCODE** - Native JSON_ENCODE function.
-* **RECEPIENT_ID** - Virgil Card ID of the Private Keys Service retrived from the Public Keys Service.
-* **PUBLIC_KEY** - public key for the Private Keys Service retrived from the Public Keys Service.
+* **RECEPIENT_ID** - Virgil Card ID of the Private Keys Service retrieved from the Public Keys Service.
+* **PUBLIC_KEY** - public key for the Private Keys Service retrieved from the Public Keys Service.
 * **VirgilCypher::addKeyRecipient** - Virgil Seсurity Library method to add a key recipient.
 * **VirgilCypher::encrypt** - Virgil Security Library method to encrypt data with a public key.
 * **BASE64_ENCODE** - native BASE64_ENCODE function.
 * **BASE64_ENCODED_REQUEST** - base64 encoded result of a secure request to the Private Keys Service.
 
-You should do all these steps and provide a secure base64 encoded request for any of Private Keys Service endpoints in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used, these steps will be produced in the background of the SDK. The end result of this algoritm will be a base64 encoded string:
+You should do all these steps and provide a secure base64 encoded request for any of Private Keys Service endpoints in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used, these steps will be produced in the background of the SDK. The end result of this algorithm will be a base64 encoded string:
 
 ```
 MIIB6wIBADCCAeQGCSqGSIb3DQEHA6CCAdUwggHRAgECMYIBnjCCAZoCAQKgJgQkNDU0YTQ3ZGQtZDJmMC00MzIzLTg4N2ItOWU3NmVmYzI0OGRjMBQGByqGSM49AgEGCSskAwMCCAEBDQSCAVUwggFRAgEAMIGbMBQGByqGSM49AgEGCSskAwMCCAEBDQOBggAEX+l2XvD08lsbLvmgb1Nn/2wWuj+riGvJOhC2v6ZFMzF893EpJI+6hWJfRi7LqOQmuLCDZNb1y0x7zjqYhlTPFScUYxsQyQJl0KNfM0XO4gegagUq1dfZBXRQWnebfS8tzWqA/FYmDNT1b0ssp4s6D4Ul0yp7XE8O26HjhETdxq4wGAYHKIGMcQIFATANBglghkgBZQMEAgIFADBBMA0GCWCGSAFlAwQCAgUABDCQgREpvGDc3zITXCzE1FhWpVcdSpnas1d386dMm4kq6qtyg3XUt6rVJnTkkW6BC5wwUTAdBglghkgBZQMEASoEEMk96Vpu7QtgAqC6hTfbQm4EMNZGmI7EwcBbM5scE37/0A+W3LhZR3Y5p0iY9l1cPe1iwI4PE6IKMMV3aV9QmoQS2DAqBgkqhkiG9w0BBwEwHQYJYIZIAWUDBAEqBBByDXwSlLfbrbG4KSbPbBIuVAex908PZ4/KCcskqHu5S3lEFgSFC520mjzb1QEETVpFGijy1hMmmHnFUCdKAOwfankTVXMwCK3FxW4yAHpGiqM/5eeIO025HGIDzSG27hSII/XWcjlS5u+ICh55fcxZOlX3UTWlaJU2POOIRC6r4z1JG7iAmaJJZzaBEWKC6KyE7m43C7wqvyYGu8lywIuMeyXU5F6T1EUgyoXHbdz1Sg==
@@ -70,13 +70,13 @@ ORIGINAL_REQUEST = JSON_DECODE(DECODED_JSON_REQUEST)
 * **JSON_DECODE** - native JSON_DECODE function.
 * **ORIGINAL_REQUEST** - original response.
 
-You should do all these steps to decrypt an encrypted response in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used, these steps will be produced in the background of the SDK. The end result of this algoritm will be a decrypted response:
+You should do all these steps to decrypt an encrypted response in case you are using direct calls to the Private Keys Service. If Virgil PHP SDK is used, these steps will be produced in the background of the SDK. The end result of this algorithm will be a decrypted response:
 
 ```
 [parameter_1 => parameter_1_value, parameter_2 => parameter_2_value]
 ```
 
-Further in the text response data will be presented in unencrypted form for a correct understanding of the output parameters.
+Further, in the text response, data will be presented in the unencrypted form for a correct understanding of the output parameters.
 
 ##Private Key
 **`Private Key`** entity endpoints.
@@ -134,7 +134,7 @@ Get an existing private key.
 
 > `response_password` - Request parameter that holds randomly generated response password. It is used to encrypt the response to prevent any man in the middle attack. Should be less then 32 characters long.
 
-> Endpoint returns an encoded response. Response is encoded with `response_password` parameter. Please check [Response Format](#response-format) section to learn how to decode encoded response.
+> Endpoint returns an encoded response. The response is encoded with `response_password` parameter. Please check [Response Format](#response-format) section to learn how to decode encoded response.
 
 Header info
 ```http
