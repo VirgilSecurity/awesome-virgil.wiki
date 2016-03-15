@@ -4,8 +4,8 @@
 * [/verify](#post-verify)
 * [/confirm](#post-confirm)
 * [/validate](#post-validate)
-* [Appendix A. Repsonse codes](#appendix-a-response-codes)
-* [Appendix B. Repsonse sign](#appendix-b-response-sign) 
+* [Appendix A. Response codes](#appendix-a-response-codes)
+* [Appendix B. Response sign](#appendix-b-response-sign) 
 
 Virgil Identity service is responsible for validation of user's identities like email, application, etc. Typical workflow for an email confirmation contains the following steps:
 
@@ -120,7 +120,7 @@ Application uses standard HTTP response codes:
 500 - Server error
 ```
 
-Addtitional information about the error is returned as JSON-object like:
+Additional information about the error is returned as JSON-object like:
 
 ```
 {
