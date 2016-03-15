@@ -39,7 +39,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 # <a name="head2"></a>Virgil Demos
 - [Virgil Mail] (https://github.com/VirgilSecurity/virgil-mail)
 - [Virgil Pass] (https://github.com/VirgilSecurity/express-virgil-passwordless)
-- Virgil Sync
+- [Virgil Sync] (https://github.com/VirgilSecurity/virgil-sync)
 
 # <a name="head5"></a>License
 BSD 3-Clause. See [LICENSE](https://github.com/VirgilSecurity/virgil/blob/master/LICENSE) for details.
