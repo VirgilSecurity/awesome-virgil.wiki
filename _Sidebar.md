@@ -20,6 +20,6 @@
 * [Virgil Demos](https://github.com/VirgilSecurity/virgil/wiki#head2)
  - [Virgil Mail](https://github.com/VirgilSecurity/virgil-mail)
  - [Virgil Pass](https://github.com/VirgilSecurity/express-virgil-passwordless)
- - Virgil Sync
+ - [Virgil Sync](https://github.com/VirgilSecurity/virgil-sync)
 * [License](https://github.com/VirgilSecurity/virgil/wiki#head5)
 * [Contacts](https://github.com/VirgilSecurity/virgil/wiki#head6)
