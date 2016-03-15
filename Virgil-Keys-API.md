@@ -23,7 +23,7 @@ contains the associated `Virgil Cards` entities that are available via signed ve
 *GET /public-key/{public-key-id}* endpoint.
 
 ## GET /public-key/{public-key-id}
-Returns the information about the `Public Key` by the ID. For unsigned requests the resonse will contain only basic
+Returns the information about the `Public Key` by the ID. For unsigned requests the response will contain only basic
 information without a list of associated `Virgil Cards`. In case the request is signed the associated `Virgil Cards`
 collection will be returned.
 
@@ -145,7 +145,7 @@ Parameters notes:
  - it's mandatory to specify either *public_key_id* or *public_key* parameter;
  - in order to attach the `Virgil Card` to the existing `Public Key` you should pass *public_key_id* request parameter that holds the `Public Key`'s ID;
  - in order to create new `Public Key` instance you should pass *public_key* request parameter that contains the base64-encoded string with the public key;
- - the *identity* request parameter stands for the the `Virgil Card` identity that can have a type of 'email';
+ - the *identity* request parameter stands for the `Virgil Card` identity that can have a type of 'email';
  - to create a confirmed `Identity` it's necessary to pass *validation_token* parameter obtained from the *Virgil Identity* service;
  - if created `Virgil Card` is unconfirmed it will not appear in the search results by default;
  - to automatically create a list of signs for created `Virgil Card` it's possible to pass the list of signs as optional `signs` parameter.
@@ -313,7 +313,7 @@ Authentication         Required
 
 ## POST /virgil-card/actions/search
 
-Performs the search by search criterias:
+Performs the search by search criteria:
 - the *value* request parameter is mandatory;
 - the *type* request parameter is optional and specifies the type of `Virgil Card`'s `Identity`;
 - the *relations* request parameter is optional and contains the list of `Virgil Cards` UDIDs to perform the search within;
@@ -368,9 +368,9 @@ Authentication         Not required
 ```
 
 ## POST /virgil-card/actions/search/app
-Performs the global search fot the applications' `Virgil Cards`
+Performs the global search for the applications' `Virgil Cards`
 - the *value* request parameter is mandatory. It is possible to specify the wildcard for the last term of the value
-which allows to search for all the applications inside the organization
+which allows searching for all the applications inside the organization.
 
 **Request info**
 
@@ -457,7 +457,7 @@ Application uses standard HTTP response codes:
 500 - Server error
 ```
 
-Addtitional information about the error is returned as JSON-object like:
+Additional information about the error is returned as JSON-object like:
 ```
 {
     "code": "{error-code}"
@@ -497,7 +497,7 @@ Addtitional information about the error is returned as JSON-object like:
 30204 - Application value specified for the application identity is invalid
 30300 - Signed Virgil Card not found by UUID provided
 30301 - Virgil Card's signs list contains an item with invalid signed_id value
-30302 - Virgil Card's one of sined digests is invalid
+30302 - Virgil Card's one of signed digests is invalid
 30303 - Virgil Card's data parameters must be strings
 30304 - Virgil Card's data parameters must be an array of strings
 30305 - Virgil Card custom data entry value length validation failed
@@ -509,7 +509,7 @@ Addtitional information about the error is returned as JSON-object like:
 31010 - Search value parameter is mandatory for the application search
 31020 - Virgil Card's signs parameter must be an array
 31030 - Identity validation token is invalid
-31040 - Virgil Card revokation parameters do not match Virgil Card's identity
+31040 - Virgil Card revocation parameters do not match Virgil Card's identity
 31050 - Virgil Identity service error
 31060 - Identities parameter is invalid
 31070 - Identity validation failed
@@ -531,7 +531,7 @@ X-VIRGIL-REQUEST-SIGN: MIG5DAZTSEEyNTYEgYgwgYUCQQCJLqIZilQM6MT+UpBbrMkuvIW5Nj0hR
 A request uniqueness header along with a request body gets signed on the client side using user’s private key and this
 digest will be used as a **`X-VIRGIL-REQUEST-SIGN`** header. In order to verify the data fingerprint, additional header
 **`X-VIRGIL-REQUEST-SIGN-VIRGIL-CARD-ID`** must contain the **ID** of the `Virgil Card` used to sign the data.
-Later on these headers are used to make sure the request body specified is unchanged and came from the valid client.
+Later on, these headers are used to make sure the request body specified is unchanged and came from the valid client.
 
 ## Client Authentication calculation
 
@@ -550,7 +550,7 @@ SIGNED-DIGEST = base64_encode(SIGN->toAsn1())
 
 ## Authentication hash cardinality
 In order to provide good authentication headers cardinality and to prevent cases when the authorization headers for the
-resource become static we need to add a special header that holds the request ID. This header's value must be a
+resource become static, we need to add a special header that holds the request ID. This header's value must be a
 **`uuid`** value and passed as **X-VIRGIL-REQUEST-ID** header.
 All IDs used in authorized requests got stored in the database and are valid only once. The request will be returned
 with a **`401 Auth Error`** HTTP status on each further request with an already used ID.
