@@ -132,7 +132,7 @@ Get an existing private key.
 
 > `X-VIRGIL-ACCESS-TOKEN` - For more information please check [Appendix D. X-VIRGIL-ACCESS-TOKEN](#appendix-d-x-virgil-access-token) section.
 
-> `response_password` - Request parameter that holds randomly generated response password. It is used to encrypt the response to prevent any man in the middle attack. Should be less then 32 characters long.
+> `response_password` - Request parameter that holds randomly generated response password. It is used to encrypt the response to prevent any man in the middle attack. Should be less than 32 characters long.
 
 > Endpoint returns an encoded response. The response is encoded with `response_password` parameter. Please check [Response Format](#response-format) section to learn how to decode encoded response.
 
