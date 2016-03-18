@@ -12,7 +12,7 @@
   * [POST /virgil-card/actions/search](#post-virgil-cardactionssearch)
   * [POST /virgil-card/actions/search/app](#post-virgil-cardactionssearchapp)
   * [DELETE /virgil-card/{virgil-card-id}](#delete-virgil-cardvirgil-card-id)
-* [Appendix A. Repsonse codes](#appendix-a-response-codes)
+* [Appendix A. Response codes](#appendix-a-response-codes)
 * [Appendix B. Authentication](#appendix-b-authentication)
 * [Appendix C. Access token](#appendix-c-access-token)
 * [Appendix D. Response sign](#appendix-d-response-sign)
