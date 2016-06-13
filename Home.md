@@ -10,7 +10,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 # <a name="head3"></a>Developers Docs
 
-[Virgil Entities](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Entities)
+[Virgil Glossary](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Glossary)
 
 [.NET/C#] (https://github.com/VirgilSecurity/virgil/tree/master/dot-net-csharp)
 
