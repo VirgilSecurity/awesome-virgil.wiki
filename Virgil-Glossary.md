@@ -8,13 +8,13 @@
 - [Custom Identity](#custom-identity)
 - [Global Virgil Card](#global-virgil-card)
 - [Hash](#hash)
-- [PBKDF function](#PBKDF-function)
+- [PBKDF function](#pbkdf-function)
 - [Private key](#private-key)
 - [Private key password](#private-key-password)
 - [Private Virgil Card](#private-virgil-card)
 - [Public Key](#public-key)
 - [Public key id](#public-key-id)
-- [Recipient's identifier](#recipient's-identifier)
+- [Recipient's identifier](#recipients-identifier)
 - [Salt](#salt)
 - [Signature](#signature)
 - [Time to live](#time-to-live)
@@ -36,11 +36,11 @@ Is used to confirm ownership of a global identifier like email, phone number.
 
 ## Confirmed Identity	
 
-An identity which passed verify and confirm actions by Identity service.
+An identity which passed `verify` and `confirm` actions by Identity service.
 	
 ## Count to live	
 
-This parameter is used to restrict the number of confirmation token usages (maximum value is 100). count_to_live default value is 1.	
+This parameter is used to restrict the number of confirmation token usages (maximum value is 100). `count_to_live` default value is 1.	
 
 ## Custom identity	
 
@@ -92,7 +92,7 @@ Cryptographic digital signatures use public key algorithms to provide data integ
 	
 ## Time to live	
 
-Parameter is used to limit the lifetime of the confirmation token in seconds (maximum value is 60 * 60 * 24 * 365 = 1 year). Default time_to_live value is 3600.	
+This parameter is used to limit the lifetime of the confirmation token in seconds (maximum value is 60 * 60 * 24 * 365 = 1 year). Default `time_to_live` value is 3600.	
 
 ## Unconfirmed Identity	
 
