@@ -1,4 +1,4 @@
-# Virgil Public Keys API service v3
+# Virgil Public Keys API service v3.2
 
 # Topics
 * [Public Key](#public-key)
@@ -7,10 +7,9 @@
 * [Virgil Card](#virgil-card)
   * [POST /virgil-card](#post-virgil-card)
   * [GET /virgil-card/{virgil-card-id}](#get-virgil-cardvirgil-card-id)
-  * [POST /virgil-card/{virgil-card-id}/actions/sign](#post-virgil-cardvirgil-card-idactionssign)
-  * [POST /virgil-card/{virgil-card-id}/actions/unsign](#post-virgil-cardvirgil-card-idactionsunsign)
   * [POST /virgil-card/actions/search](#post-virgil-cardactionssearch)
   * [POST /virgil-card/actions/search/app](#post-virgil-cardactionssearchapp)
+  * [POST /virgil-card/actions/search/email](#post-virgil-cardactionssearchemail)
   * [DELETE /virgil-card/{virgil-card-id}](#delete-virgil-cardvirgil-card-id)
 * [Appendix A. Response codes](#appendix-a-response-codes)
 * [Appendix B. Authentication](#appendix-b-authentication)
@@ -18,8 +17,8 @@
 * [Appendix D. Response sign](#appendix-d-response-sign)
 
 # Public Key
-`Public Key` entity is an entity that is implicitly created by using *POST /virgil-card* endpoint. A `Public Key` entity
-contains the associated `Virgil Cards` entities that are available via signed version of the
+A `Public Key` entity is an entity that is implicitly created by using *POST /virgil-card* endpoint. A `Public Key`
+entity contains a list of associated `Virgil Cards` entities that are available via signed version of the
 *GET /public-key/{public-key-id}* endpoint.
 
 ## GET /public-key/{public-key-id}
@@ -54,7 +53,7 @@ Authentication         Optional
         {
             "id": "d4de27e5-361d-4b50-a40a-91de41727e22",
             "created_at": "2015-12-22T07:03:42+0000",
-            "is_confirmed": "true",
+            "authorized_by": null,
             "hash": "eyJpZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC00NDQ0LTQ0NDQ0NDQ0NDQ0NCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDEzOjA3OjQ0IiwiZGF0YSI6W10sImlzX2NvbmZpcm1lZCI6dHJ1ZSwicHVibGljX2tleV9pZCI6IjIyMjIyMjIyLTIyMjItMjIyMi0yMjIyLTIyMjIyMjIyMjIyMiIsImlkZW50aXR5X2lkIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzMzIn0=",
             "public_key": {
                 "id": "09dcb19b-85d6-4063-8c28-2e4dfb88ca71",
@@ -65,7 +64,6 @@ Authentication         Optional
                 "id": "607bc05d-3810-4e60-9ccd-0d0c4842350b",
                 "type": "email",
                 "value": "username@virgilsecurity.com",
-                "is_confirmed": "true",
                 "created_at": "2015-12-22T07:03:42+0000"
             },
             "data": {
@@ -75,7 +73,7 @@ Authentication         Optional
         {
             "id": "09dcb19b-85d6-4063-8c28-2e4dfb88ca71",
             "created_at": "2015-12-22T07:03:42+0000",
-            "is_confirmed": "false",
+            "authorized_by": "com.virgilsecurity.demo",
             "hash": "eyJpZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC00NDQ0LTQ0NDQ0NDQ0NDQ0OCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDEzOjIyOjE2IiwiZGF0YSI6W10sImlzX2NvbmZpcm1lZCI6dHJ1ZSwicHVibGljX2tleV9pZCI6IjIyMjIyMjIyLTIyMjItMjIyMi0yMjIyLTIyMjIyMjIyMjIyMiIsImlkZW50aXR5X2lkIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzM1In0=",
             "public_key": {
                 "id": "47806ab6-3b5e-4591-b1a6-825a1b7ef670",
@@ -86,7 +84,7 @@ Authentication         Optional
                 "id": "47806ab6-3b5e-4591-b1a6-825a1b7ef670",
                 "type": "email",
                 "value": "username2@virgilsecurity.com",
-                "is_confirmed": "false",
+                "is_confirmed": false,
                 "created_at": "2015-12-22T07:03:42+0000"
             },
             "data": {
@@ -130,10 +128,8 @@ Authentication         Required
 ```
 
 # Virgil Card
-`Virgil Card` is the core entity of Virgil services. `Virgil Cards` are used to arrange the Web of Trust by signing
-each other to share the information between users and applications. So the `Virgil Card` is an entity that contains the
-information about the `Public Key` and `Identity` and the list of key/value pairs with custom values that can be used by
-different applications.
+`Virgil Card` is the core entity of Virgil services and contains the information about the `Public Key` and `Identity`
+and the list of key/value pairs that can be used based on application needs.
 
 ## POST /virgil-card
 The endpoint creates a `Virgil Card` entity.
@@ -145,10 +141,12 @@ Parameters notes:
  - it's mandatory to specify either *public_key_id* or *public_key* parameter;
  - in order to attach the `Virgil Card` to the existing `Public Key` you should pass *public_key_id* request parameter that holds the `Public Key`'s ID;
  - in order to create new `Public Key` instance you should pass *public_key* request parameter that contains the base64-encoded string with the public key;
- - the *identity* request parameter stands for the `Virgil Card` identity that can have a type of 'email';
- - to create a confirmed `Identity` it's necessary to pass *validation_token* parameter obtained from the *Virgil Identity* service;
+ - the *identity* request parameter stands for the `Virgil Card` identity that can be either *global* or *local*;
+ - to create a global `Identity` it's necessary to pass *validation_token* parameter obtained from the *Virgil Identity* service. This `Virgil Card` will become global will be available for all the applications through either *POST /virgil-card/actions/app* or *POST /virgil-card/actions/email* endpoint;
+ - to create a confirmed private `Identity` it's necessary to pass *validation_token* parameter that is calculated uing formula VALIDATION_TOKEN = BASE64_ENCODE ( UNIQUE_ID + '.' + BASE64_ENCODE( SIGN( CONCATENATE( UNIQUE_ID + IDENTITY_TYPE + IDENTITY_VALUE), APPLICATION_PRIVATE_KEY ) ) );
+ - to create an unconfirmed private `Identity` you should skip *validation_token* parameter;
  - if created `Virgil Card` is unconfirmed it will not appear in the search results by default;
- - to automatically create a list of signs for created `Virgil Card` it's possible to pass the list of signs as optional `signs` parameter.
+
 
 **Request info**
 ```
@@ -171,17 +169,7 @@ Authentication         Required
     "data": {
         "custom_key_1": "custom_value_1",
         "custom_key_2": "custom_value_2"
-    },
-    ["signs": [
-        {
-            "signed_virgil_card_id": "d4de27e5-361d-4b50-a40a-91de41727e22",
-            "signed_digest": "MIGZMA0GCWCGSAFlAwQCAgUABIGHMIGEAkAM29/DTFvTTDrab8hH7QDWGR6a5Igq+4Qw39fg3mLXtRWCv2YG2D/fsIn+CcdtvsDNQT8aWjTBbbY+J0BZQV40AkBElUXjYBZINHiWsC/Q4yhgeRDjip9wGjpXqUH5FU38P8HqPIHCwJE/1ErhQzL6xdiRUWXhXR+1PhNJ1H5DZV7j",
-            ["data": {
-                "parameter1": "value1",
-                "parameter2": "value2",
-            }]
-        }
-    ]]
+    }
 }
 ```
 
@@ -195,7 +183,7 @@ Authentication         Required
         "custom_key_1": "custom_value_1",
         "custom_key_2": "custom_value_2"
     },
-    "is_confirmed": "false",
+    "authorized_by": null,
     "hash": "eyJpZCI6IjdjZTAwYmFiLTQ2NjAtNGZiZi1iZjgxLTRmMjZkNjY1OTQyNCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDE0OjI0OjIxIiwiZGF0YSI6eyJmaXJzdF9uYW1lIjoiYWxleGFuZGVyIiwibGFzdF9uYW1lIjoibWV0ZWlrbyJ9LCJpc19jb25maXJtZWQiOmZhbHNlLCJwdWJsaWNfa2V5X2lkIjoiMjIyMjIyMjItMjIyMi0yMjIyLTIyMjItMjIyMjIyMjIyMjIyIiwiaWRlbnRpdHlfaWQiOiJjY2E2ZDIyNC0xNjE2LTQzN2EtYTlmMi05ZTg3OThjMGFmZTEifQ==",
     "public_key": {
         "id": "22222222-2222-2222-2222-222222222222",
@@ -206,7 +194,6 @@ Authentication         Required
         "id": "cca6d224-1616-437a-a9f2-9e8798c0afe1",
         "type": "email",
         "value": "user@virgilsecurity.com",
-        "is_confirmed": "false",
         "created_at": "2015-12-22T07:03:42+0000"
     }
 }
@@ -219,24 +206,15 @@ Returns the information about the `Virgil Card` by the ID.
 ```
 HTTP Request method    GET
 Request URL            https://keys.virgilsecurity.com/v3/virgil-card/{virgil-card-id}
-Authentication         Not needed
+Authentication         Not required
 ```
 
-**Response body for unsigned request**
-```json
-{
-    "id": "e33898de-6302-4756-8f0c-5f6c5218e02e",
-    "public_key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlHYk1CUUdCeXFHU000OUFnRUdDU3NrQXdNQ0NBRUJEUU9CZ2dBRUNhV3k5VVVVMDFWcjdQLzExWHpubk0vRAowTi9KODhnY0dMV3pYMGFLaGcxSjdib3B6RGV4b0QwaVl3alFXVUpWcVpJQjRLdFVneG9IcS81c2lybUI2cW1OClNFODNxcTZmbitPSm9qeUpGMytKY1AwTUp1WXRVZnpHbjgvUHlHVkp1TEVHais0NTlKWTRWbzdKb1pnS2hBT24KcWJ3UjRlcTY0citlUEpNcUppMD0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t",
-    "created_at": "2015-12-22T07:03:42+0000"
-}
-```
-
-**Response body for signed request**
+**Response body**
 ```json
 {
     "id": "d4de27e5-361d-4b50-a40a-91de41727e22",
     "created_at": "2015-12-22T07:03:42+0000",
-    "is_confirmed": "true",
+    "authorized_by": "com.virgilsecurity.demo",
     "hash": "eyJpZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC00NDQ0LTQ0NDQ0NDQ0NDQ0NCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDEzOjA3OjQ0IiwiZGF0YSI6W10sImlzX2NvbmZpcm1lZCI6dHJ1ZSwicHVibGljX2tleV9pZCI6IjIyMjIyMjIyLTIyMjItMjIyMi0yMjIyLTIyMjIyMjIyMjIyMiIsImlkZW50aXR5X2lkIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzMzIn0=",
     "public_key": {
         "id": "22222222-2222-2222-2222-222222222222",
@@ -247,80 +225,17 @@ Authentication         Not needed
         "id": "607bc05d-3810-4e60-9ccd-0d0c4842350b",
         "type": "email",
         "value": "username@virgilsecurity.com",
-        "is_confirmed": "true",
         "created_at": "2015-12-22T07:03:42+0000"
     }
 }
 ```
 
-## POST /virgil-card/{virgil-card-id}/actions/sign
-Signs another `Virgil Card` addressed in the request to share the information for the signed `Virgil Card`. The
-*signed_digest* request parameter is base64-encoded sign of the *hash* property of the signed `Virgil Card`.
-
-**Request info**
-
-```
-HTTP Request method    POST
-Request URL            https://keys.virgilsecurity.com/v3/virgil-card/{virgil-card-id}/actions/sign
-Authentication         Required
-```
-
-**Request body**
-
-```
-{
-    "signed_virgil_card_id": "9ab9d4a4-0440-499f-bdc6-f99c83f900dd",
-    "signed_digest": "MIGZMA0GCWCGSAFlAwQCAgUABIGHMIGEAkBmtz5SCxMjd2mAFN1aZqynga4GfRM/kd01MHIfOQ7s5mNG9AQF5wd54RO8rH2urpiM/zElFp5wDTz8FrTjjcseAkAPjpZLU5e2FLl54RY3Xgb1744Ynvg7EBtPxHejpIHm4e7bhs3dWnvF40KMmweG/FjeeOlL60vj1E6ax0pMvC6Z"
-}
-```
-
-**Response body**
-
-```json
-{
-    "id": "9e0bb253-879b-4fbd-a504-829faae7e958",
-    "created_at": "2015-12-22T07:03:42+0000",
-    "signer_virgil_card_id": "84a66d5b-a6c7-45e9-b87b-06d5ac53ed2c",
-    "signed_virgil_card_id": "9ab9d4a4-0440-499f-bdc6-f99c83f900dd",
-    "signed_digest": "MIGZMA0GCWCGSAFlAwQCAgUABIGHMIGEAkAM29/DTFvTTDrab8hH7QDWGR6a5Igq+4Qw39fg3mLXtRWCv2YG2D/fsIn+CcdtvsDNQT8aWjTBbbY+J0BZQV40AkBElUXjYBZINHiWsC/Q4yhgeRDjip9wGjpXqUH5FU38P8HqPIHCwJE/1ErhQzL6xdiRUWXhXR+1PhNJ1H5DZV7j"
-}
-```
-
-## POST /virgil-card/{virgil-card-id}/actions/unsign
-Removes the `Sign` of another `Virgil Card`.
-
-**Request info**
-
-```
-HTTP Request method    POST
-Request URL            https://keys.virgilsecurity.com/v3/virgil-card/{virgil-card-id}/actions/unsign
-Authentication         Required
-```
-
-**Request body**
-
-```
-{
-    "signed_virgil_card_id": "9ab9d4a4-0440-499f-bdc6-f99c83f900dd"
-}
-```
-
-**Response body**
-
-```json
-{}
-```
-
 ## POST /virgil-card/actions/search
 
-Performs the search by search criteria:
+Performs the search of a **private** application's Virgil Cards by search criteria:
 - the *value* request parameter is mandatory;
 - the *type* request parameter is optional and specifies the type of `Virgil Card`'s `Identity`;
-- the *relations* request parameter is optional and contains the list of `Virgil Cards` UDIDs to perform the search within;
-- the *include_unconfirmed* request parameter specifies whether an unconfirmed `Virgil Cards` should be returned.
-
-Please note that for `Virgil Card` to be retrieved as a search result, it must sign the application that initiates the
-search.
+- the *include_unauthorized* request parameter specifies whether an unconfirmed `Virgil Cards` should be returned.
 
 **Request info**
 
@@ -336,8 +251,7 @@ Authentication         Not required
 {
     "value": "user@virgilsecurity.com",
     ["type": "email"],
-    ["relations": ["b5f0e24c-932c-45f2-922e-9077772b0d61", "5f27120a-c38e-4eb1-81f6-f8e615db5f21"]],
-    ["include_unconfirmed": "true"]
+    ["include_unauthorized": "true"]
 }
 ```
 
@@ -349,7 +263,7 @@ Authentication         Not required
         "id": "62b6f34f-ffd7-427f-ba88-8c1b098f42dd",
         "created_at": "2015-12-22T07:03:42+0000",
         "data": {},
-        "is_confirmed": "true",
+        "authorized_by": "com.virgilsecurity.demo",
         "hash": "eyJpZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC00NDQ0LTQ0NDQ0NDQ0NDQ0NCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDE1OjMzOjM0IiwiZGF0YSI6W10sImlzX2NvbmZpcm1lZCI6dHJ1ZSwicHVibGljX2tleV9pZCI6IjIyMjIyMjIyLTIyMjItMjIyMi0yMjIyLTIyMjIyMjIyMjIyMiIsImlkZW50aXR5X2lkIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzMzIn0=",
         "public_key": {
             "id": "7ccd696c-9b59-491d-aa66-afcd91e0ff44'",
@@ -360,7 +274,6 @@ Authentication         Not required
             "id": "d646ae1b-decc-4ccb-8918-aa4f755a563d",
             "type": "email",
             "value": "username@virgilsecurity.com",
-            "is_confirmed": "true",
             "created_at": "2015-12-22T07:03:42+0000"
         }
     }
@@ -370,7 +283,7 @@ Authentication         Not required
 ## POST /virgil-card/actions/search/app
 Performs the global search for the applications' `Virgil Cards`
 - the *value* request parameter is mandatory. It is possible to specify the wildcard for the last term of the value
-which allows searching for all the applications inside the organization.
+which allows searching for all the applications inside the organization
 
 **Request info**
 
@@ -384,7 +297,13 @@ Authentication         Not required
 
 ```
 {
-    "value": "com.virgilsecurity.pass" | "com.virgilsecurity.*",
+    "value": "com.virgilsecurity.*"
+}
+
+or
+
+{
+    "value": "com.virgilsecurity.pass"
 }
 ```
 
@@ -396,7 +315,52 @@ Authentication         Not required
         "id": "62b6f34f-ffd7-427f-ba88-8c1b098f42dd",
         "created_at": "2015-12-22T07:03:42+0000",
         "data": {},
-        "is_confirmed": "true",
+        "authorized_by": "com.virgilsecurity.identity",
+        "hash": "eyJpZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC00NDQ0LTQ0NDQ0NDQ0NDQ0NCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDE1OjMzOjM0IiwiZGF0YSI6W10sImlzX2NvbmZpcm1lZCI6dHJ1ZSwicHVibGljX2tleV9pZCI6IjIyMjIyMjIyLTIyMjItMjIyMi0yMjIyLTIyMjIyMjIyMjIyMiIsImlkZW50aXR5X2lkIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzMzIn0=",
+        "public_key": {
+            "id": "7ccd696c-9b59-491d-aa66-afcd91e0ff44'",
+            "public_key": "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlHYk1CUUdCeXFHU000OUFnRUdDU3NrQXdNQ0NBRUJEUU9CZ2dBRUNhV3k5VVVVMDFWcjdQLzExWHpubk0vRAowTi9KODhnY0dMV3pYMGFLaGcxSjdib3B6RGV4b0QwaVl3alFXVUpWcVpJQjRLdFVneG9IcS81c2lybUI2cW1OClNFODNxcTZmbitPSm9qeUpGMytKY1AwTUp1WXRVZnpHbjgvUHlHVkp1TEVHais0NTlKWTRWbzdKb1pnS2hBT24KcWJ3UjRlcTY0citlUEpNcUppMD0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0t",
+            "created_at": "2015-12-22T07:03:42+0000"
+        },
+        "identity": {
+            "id": "d646ae1b-decc-4ccb-8918-aa4f755a563d",
+            "type": "application",
+            "value": "com.virgilsecurity.pass",
+            "created_at": "2015-12-22T07:03:42+0000"
+        }
+    }
+]
+```
+
+## POST /virgil-card/actions/search/email
+Performs the global search for the emails' `Virgil Cards`
+- the *value* request parameter is mandatory.
+
+**Request info**
+
+```
+HTTP Request method    POST
+Request URL            https://keys.virgilsecurity.com/v3/virgil-card/actions/search/email
+Authentication         Not required
+```
+
+**Request body**
+
+```
+{
+    "value": "user@virgilsecurity.com"
+}
+```
+
+**Response body**
+
+```json
+[
+    {
+        "id": "62b6f34f-ffd7-427f-ba88-8c1b098f42dd",
+        "created_at": "2015-12-22T07:03:42+0000",
+        "data": {},
+        "authorized_by": "com.virgilsecurity.identity",
         "hash": "eyJpZCI6IjQ0NDQ0NDQ0LTQ0NDQtNDQ0NC00NDQ0LTQ0NDQ0NDQ0NDQ0NCIsImNyZWF0ZWRfYXQiOiIyMDE1LTExLTIzIDE1OjMzOjM0IiwiZGF0YSI6W10sImlzX2NvbmZpcm1lZCI6dHJ1ZSwicHVibGljX2tleV9pZCI6IjIyMjIyMjIyLTIyMjItMjIyMi0yMjIyLTIyMjIyMjIyMjIyMiIsImlkZW50aXR5X2lkIjoiMzMzMzMzMzMtMzMzMy0zMzMzLTMzMzMtMzMzMzMzMzMzMzMzIn0=",
         "public_key": {
             "id": "7ccd696c-9b59-491d-aa66-afcd91e0ff44'",
@@ -406,8 +370,7 @@ Authentication         Not required
         "identity": {
             "id": "d646ae1b-decc-4ccb-8918-aa4f755a563d",
             "type": "email",
-            "value": "username@virgilsecurity.com",
-            "is_confirmed": "true",
+            "value": "user@virgilsecurity.com",
             "created_at": "2015-12-22T07:03:42+0000"
         }
     }
@@ -416,13 +379,13 @@ Authentication         Not required
 
 ## DELETE /virgil-card/{virgil-card-id}
 
-Revoke a `Virgil Card` endpoint.
+Revoke a `Virgil Card` endpoint:
+*  **identity** parameter is optional. It must be specified only for confirmed `Virgil Card` instances
 
 **Request info**
-
 ```
-HTTP Request method    POST
-Request URL            https://keys.virgilsecurity.com/v3/virgil-card
+HTTP Request method    DELETE
+Request URL            https://keys.virgilsecurity.com/v3/virgil-card/{virgil-card-id}
 Authentication         Required
 ```
 
@@ -491,26 +454,20 @@ Additional information about the error is returned as JSON-object like:
 30100 - Public Key ID is invalid
 30101 - Public key length invalid
 30102 - Public key must be base64-encoded string
-30201 - Identity type is invalid. Valid types are: 'email', 'application'
 30202 - Email value specified for the email identity is invalid
-30203 - Cannot create unconfirmed application identity
 30204 - Application value specified for the application identity is invalid
-30300 - Signed Virgil Card not found by UUID provided
-30301 - Virgil Card's signs list contains an item with invalid signed_id value
-30302 - Virgil Card's one of signed digests is invalid
+30205 - Custom identity validation failed
 30303 - Virgil Card's data parameters must be strings
-30304 - Virgil Card's data parameters must be an array of strings
+30304 - Virgil Card's data parameter must be a dictionary of strings
 30305 - Virgil Card custom data entry value length validation failed
-30400 - Sign object not found for id specified
-30402 - The signed digest value is invalid
-30403 - Sign Signed digest must be base64 encoded string
-30404 - Cannot save the Sign because it exists already
 31000 - Value search parameter is mandatory
-31010 - Search value parameter is mandatory for the application search
-31020 - Virgil Card's signs parameter must be an array
+31010 - Search value parameter is mandatory for the global search
 31030 - Identity validation token is invalid
 31040 - Virgil Card revocation parameters do not match Virgil Card's identity
 31050 - Virgil Identity service error
+31051 - Custom identity's validation token is incorrect
+31052 - Custom identity's unique id was used already
+31053 - Custom identity's validation token is malformed
 31060 - Identities parameter is invalid
 31070 - Identity validation failed
 ```
