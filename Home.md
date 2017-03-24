@@ -1,6 +1,6 @@
 ![Logo](https://github.com/VirgilSecurity/virgil/blob/master/images/VirgilLogo.png)
 
-### [Glossry](#head6) | [SDK and Developers Docs](#head3) | [Virgil Services](#head7) | [Use cases](#head4)  | [Virgil Demos](#head2)
+### [Glossry](#head6) | [SDKs and Developers Docs](#head3) | [Virgil Services](#head7) | [Use cases](#head4)  | [Virgil Demos](#head2)
 
 
 Virgil is a stack of security libraries (ECIES with Crypto Agility wrapped in Virgil Cryptogram) and all the necessary infrastructure to enable seamless, end-to-end encryption for any application, platform or device. See below for currently available languages and platforms. Get in touch with us to get preview access to our key infrastructure.
@@ -11,9 +11,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 # <a name="head6"></a>Glossary
 - [Virgil Glossary](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Glossary)
 
-# <a name="head3"></a>SDK and Developers Docs
-
-- [Virgil Glossary](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Glossary)
+# <a name="head3"></a>SDKs and Developers Docs
 
 - [.NET/C#](https://github.com/VirgilSecurity/virgil-sdk-net)
 
