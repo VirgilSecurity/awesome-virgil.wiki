@@ -1,6 +1,6 @@
 ![Logo](https://github.com/VirgilSecurity/virgil/blob/master/images/VirgilLogo.png)
 
-### [Developers Docs](#head3) | [Virgil Services](#head7) | [Use cases](#head4)  | [Virgil Demos](#head2)
+### [SDK and Developers Docs](#head3) | [Virgil Services](#head7) | [Use cases](#head4)  | [Virgil Demos](#head2)
 
 
 Virgil is a stack of security libraries (ECIES with Crypto Agility wrapped in Virgil Cryptogram) and all the necessary infrastructure to enable seamless, end-to-end encryption for any application, platform or device. See below for currently available languages and platforms. Get in touch with us to get preview access to our key infrastructure.
@@ -8,35 +8,36 @@ Virgil is a stack of security libraries (ECIES with Crypto Agility wrapped in Vi
 Virgil Security, Inc. guides software developers into the forthcoming security world in which everything will be encrypted (and passwords will be eliminated). In this world, the days of developers having to raise millions of dollars to build a secure chat, secure email, secure file-sharing, or a secure anything have come to an end. Now developers can instead focus on building features that give them a competitive market advantage while end-users can enjoy the privacy and security they increasingly demand.
 ***
 
-# <a name="head3"></a>Developers Docs
+# <a name="head3"></a>SDK and Developers Docs
 
 [Virgil Glossary](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Glossary)
 
-[.NET/C#] (https://github.com/VirgilSecurity/virgil/tree/master/dot-net-csharp)
+[.NET/C#] (https://github.com/VirgilSecurity/virgil-sdk-net)
 
-[Javascript/Node.js] (https://github.com/VirgilSecurity/virgil/tree/master/javascript)
+[Javascript/Node.js] (https://github.com/VirgilSecurity/virgil-sdk-javascript)
 
-[C/C++](https://github.com/VirgilSecurity/virgil/tree/master/c-cpp)
+[C/C++] (https://github.com/VirgilSecurity/virgil-sdk-cpp)
 
-[PHP] (https://github.com/VirgilSecurity/virgil/tree/master/php)
+[PHP] (https://github.com/VirgilSecurity/virgil-sdk-php)
 
 [Objective-C/Swift] (https://github.com/VirgilSecurity/virgil/tree/master/objective-c-swift)
 
-[Java/Android] (https://github.com/VirgilSecurity/virgil/tree/master/java-android)
+[Java/Android] (https://github.com/VirgilSecurity/virgil-foundation-x)
 
-[Python] (https://github.com/VirgilSecurity/virgil/tree/master/python)
+[Python] (https://github.com/VirgilSecurity/virgil-sdk-python)
+
+[Ruby] (https://github.com/VirgilSecurity/virgil-sdk-ruby)
 
 # <a name="head7"></a>Virgil Services
-- [Private Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
-- [Public Keys Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
-- [Identity Service](https://github.com/VirgilSecurity/virgil/wiki/Identity-Service)
+- [Virgil Card Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
+- [Virgil RA Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
+- [Virgil Identity Service](https://github.com/VirgilSecurity/virgil/wiki/Identity-Service)
 
 # <a name="head4"></a>Use cases
 - [Passwordless authentication](https://github.com/VirgilSecurity/virgil/wiki/Passwordless-authentication)
-- [Verification](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
-- [Secure data at transport](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-transport)
-- [Secure data at storage](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-storage)
-- [IP messaging](https://github.com/VirgilSecurity/virgil/wiki/IP-messaging)
+- [Encrypted communication](https://github.com/VirgilSecurity/virgil/wiki/Verify-data)
+- [Encrypted storage](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-transport)
+- [Data integrity](https://github.com/VirgilSecurity/virgil/wiki/Secure-data-at-storage)
 
 # <a name="head2"></a>Virgil Demos
 - [Virgil Mail] (https://github.com/VirgilSecurity/virgil-mail)
