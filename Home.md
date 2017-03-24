@@ -10,23 +10,23 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 # <a name="head3"></a>SDK and Developers Docs
 
-[Virgil Glossary](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Glossary)
+- [Virgil Glossary](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Glossary)
 
-[.NET/C#] (https://github.com/VirgilSecurity/virgil-sdk-net)
+- [.NET/C#](https://github.com/VirgilSecurity/virgil-sdk-net)
 
-[Javascript/Node.js] (https://github.com/VirgilSecurity/virgil-sdk-javascript)
+- [Javascript/Node.js](https://github.com/VirgilSecurity/virgil-sdk-javascript)
 
-[C/C++] (https://github.com/VirgilSecurity/virgil-sdk-cpp)
+- [C/C++](https://github.com/VirgilSecurity/virgil-sdk-cpp)
 
-[PHP] (https://github.com/VirgilSecurity/virgil-sdk-php)
+- [PHP](https://github.com/VirgilSecurity/virgil-sdk-php)
 
-[Objective-C/Swift] (https://github.com/VirgilSecurity/virgil/tree/master/objective-c-swift)
+- [Objective-C/Swift](https://github.com/VirgilSecurity/virgil/tree/master/objective-c-swift)
 
-[Java/Android] (https://github.com/VirgilSecurity/virgil-foundation-x)
+- [Java/Android](https://github.com/VirgilSecurity/virgil-foundation-x)
 
-[Python] (https://github.com/VirgilSecurity/virgil-sdk-python)
+- [Python](https://github.com/VirgilSecurity/virgil-sdk-python)
 
-[Ruby] (https://github.com/VirgilSecurity/virgil-sdk-ruby)
+- [Ruby] (https://github.com/VirgilSecurity/virgil-sdk-ruby)
 
 # <a name="head7"></a>Virgil Services
 - [Virgil Card Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
