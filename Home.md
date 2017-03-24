@@ -13,7 +13,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 
 # <a name="head3"></a>SDKs and Developers Docs
 
-- [.NET/C#](https://github.com/VirgilSecurity/virgil-sdk-net)
+- [.NET/C#] (https://github.com/VirgilSecurity/virgil-sdk-net)
 
 - [Javascript/Node.js](https://github.com/VirgilSecurity/virgil-sdk-javascript)
 
@@ -30,7 +30,7 @@ Virgil Security, Inc. guides software developers into the forthcoming security w
 - [Ruby](https://github.com/VirgilSecurity/virgil-sdk-ruby)
 
 # <a name="head7"></a>Virgil Services
-- [Virgil Card Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
+- [Virgil Card Service] (https://github.com/VirgilSecurity/virgil/wiki/Virgil-Private-Keys-API)
 - [Virgil RA Service](https://github.com/VirgilSecurity/virgil/wiki/Virgil-Keys-API)
 - [Virgil Identity Service](https://github.com/VirgilSecurity/virgil/wiki/Identity-Service)
 
