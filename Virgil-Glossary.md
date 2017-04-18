@@ -1,15 +1,15 @@
 #Virgil Entities
 
-- [Action id](#action-id)
+- [Action ID](#action-id)
 - [Authenticated Decryption](#authenticated-decryption)
 - [Authenticated Encryption](#authenticated-encryption)
 - [Authentication](#authentication)
-- [Card id](#card-id)
+- [Card ID](#card-id)
 - [Ciphertext](#ciphertext)
 - [Command Line Interface (CLI)](#command-line-interface-cli)
-- [Confirmation code](#confirmation-code)
+- [Confirmation Code](#confirmation-code)
 - [Confirmed Identity](#confirmed-identity)
-- [Count to live](#count-to-live)
+- [Count to Live](#count-to-live)
 - [Crypto Library](#crypto-library)
 - [Custom Identity](#custom-identity)
 - [Data Integrity](#data-integrity)
@@ -18,20 +18,27 @@
 - [Encrypted Communication](#encrypted-communication)
 - [Encrypted Storage](#encrypted-storage)
 - [Encrypting for Multiple Recipients](#encrypting-for-multiple-recipients)
+- [Encryption Algorithm](#encryption-algorithm)
+- [Encryption Key](#encryption-key)
 - [Global Virgil Card](#global-virgil-card)
 - [Hash](#hash)
-- [PBKDF function](#pbkdf-function)
-- [Private key](#private-key)
-- [Private key password](#private-key-password)
+- [Key Storage](#key-storage)
+- [Passwordless Authentication](#password-less-authentication)
+- [PBKDF Function](#pbkdf-function)
+- [Plaintext](#plain-text)
+- [Private Key](#private-key)
+- [Private Key password](#private-key-password)
 - [Private Virgil Card](#private-virgil-card)
 - [Public Key](#public-key)
-- [Public key id](#public-key-id)
-- [Recipient's identifier](#recipients-identifier)
+- [Public Key ID](#public-key-id)
+- [Recipient's Identifier](#recipients-identifier)
 - [Salt](#salt)
+- [SDK (Software Development Kit)](#sdk-software-development-kit)
+- [SDK Initialization](#sdk-initialization)
 - [Signature](#signature)
-- [Time to live](#time-to-live)
+- [Time to Live](#time-to-live)
 - [Unconfirmed Identity](#unconfirmed-identity)
-- [Validation token](#validation-token)
+- [Validation Token](#validation-token)
 - [Virgil Card](#virgil-card)
 
 ## Action ID	
@@ -104,7 +111,16 @@ The storage of data that is technically out in the open for anyone to access but
 
 ## Encrypting for Multiple Recipients
 
-Encryption requires the Virgil Card of the recipient, so that only the recipient’s Virgil Key can decrypt the message. For multiple recipients, the sender must have the Virgil Card of every recipient they intend to send a message to. The sender can find Virgil Cards for each recipient using Virgil Services, which she can then use to encrypt a message for each recipient, that can only be decrypted on an individual basis. 
+Encryption requires the Virgil Card of the recipient, so that only the recipient’s Virgil Key can decrypt the message. For multiple recipients, the sender must have the Virgil Card of every recipient they intend to send a message to. The sender can find Virgil Cards for each recipient using Virgil Services, which they can then use to encrypt a message for each recipient, that can only be decrypted on an individual basis. 
+
+## Encryption Algorithm
+
+The way in which plaintext is turned to ciphertext, or any kind of data is changed to a format that cannot be read with the proper Decryption Key and Decryption Algorithm. An encryption algorithm should be designed so that the ciphertext yields no information about the original plaintext. Virgil’s encryption framework (ISO 18033-2, SECG SEC1) is secure against Chosen-Ciphertext Attacks, which attempt to decipher encrypted data by trying many different decryption algorithms and reading their plaintext output.
+
+## Encryption Key
+	
+A random string of data that is used to turn plaintext into ciphertext, or scramble information and make it unreadable to anyone without the proper decryption key and algorithm. The key acts as a parameter for the encryption algorithm used, and determines its output. Virgil uses state of the art cryptographic functions to generate, derive, and exchange keys that are unpredictable, unique, and long enough to withstand even the most powerful attacks. 
+
 
 ## Global Virgil Card	
 
@@ -114,9 +130,23 @@ A Virgil Card is the primary entity of the Public Keys Service, it includes info
 
 A mathematical algorithm that maps data of arbitrary size to a bit string of a fixed size. [Read more](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
 
+## Key Storage
+
+Virgil empowers developers with the ability to specify and maintain their own key storage, while also offering secure key storage in the cloud, through Virgil Key Services. Virgil Security maintains separate Key Services for Private and Public Keys, while also providing the tools needed to secure private keys locally. 
+
+
+## Passwordless Authentication
+
+The ability to log into applications or systems without the need for a password, by using Virgil Services to generate encrypted challenges and responses that can only be passed with the appropriate cryptographic keys. When an app receives permission to authorize users with a Virgil account, it can request authorization from Virgil Security when a user wants to log in without a password. Virgil verifies whether the app is trusted and receives user’s private key for further access to the system. If the key is correct, Virgil authenticates the user and returns an authorization code to the app. The app then receives an authentication token which allows for a unique and secure data transmission of the the rest of the user details required to grant access into the application. This allows authorized users to access the application without a password, while maintaining a higher standard of security. 
+
+
 ## PBKDF Function	
 
 A mechanism that produces a set of keys from keying material and some optional parameters. [Read more](https://en.wikipedia.org/wiki/Key_derivation_function)
+
+## Plaintext
+
+Unencrypted data or text. This also refers to encrypted data that has already been decrypted. Plaintext can be read and understood without any kind of cipher or decryption key, has no special formatting, and is not tagged for any kind of security measure. 
 
 ## Private Key	
 
@@ -145,6 +175,14 @@ An Identifier of a recipient's Virgil Card.
 ## Salt	
 
 Random data that is used as additional input for a hash function. [Read more](https://en.wikipedia.org/wiki/Salt_(cryptography))
+
+## SDK (software Development Kit)
+
+A set of software tools that empowers developers with the ability to create apps for a wide variety of different platforms using Virgil Security features. The Virgil SDK is required to to implement Virgil functions and therefore cryptographic security into their application. The Virgil SDK supports many platforms with a comprehensive set of main classes, methods, functions, and more. 
+
+## SDK Initialization
+
+After creating a token for your application on the Virgil Development Portal, which will allow you to initialize the Virgil SDK on the client side of your application. 
 
 ## Signature	
 
