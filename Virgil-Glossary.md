@@ -5,7 +5,7 @@
 - [Authenticated Encryption](#authenticated-encryption)
 - [Authentication](#authentication)
 - [Card id](#card-id)
-- [Ciphertext, Decryption Algorithm](#ciphertext-decryption-algorithm)
+- [Ciphertext](#ciphertext)
 - [Command Line Interface (CLI)](#command-line-interface-cli)
 - [Confirmation code](#confirmation-code)
 - [Confirmed Identity](#confirmed-identity)
@@ -13,9 +13,11 @@
 - [Crypto Library](#crypto-library)
 - [Custom Identity](#custom-identity)
 - [Data Integrity](#data-integrity)
+- [Decryption Algorithm](#decryption-algorithm)
 - [Decryption Key](#decryption-key)
 - [Encrypted Communication](#encrypted-communication)
 - [Encrypted Storage](#encrypted-storage)
+- [Encrypting for Multiple Recipients](#encrypting-for-multiple-recipients)
 - [Global Virgil Card](#global-virgil-card)
 - [Hash](#hash)
 - [PBKDF function](#pbkdf-function)
@@ -52,9 +54,9 @@ The process of utilizing cryptographic Digital Signatures to prove the integrity
 
 A unique identifier of a Virgil Card. It is used for every operation with Virgil Cards.
 
-## Ciphertext, Decryption Algorithm
+## Ciphertext 
 
-Applying an encryption algorithm (or cipher) to some plaintext results in the creation of a Ciphertext. The Ciphertext is encoded information that contains an encrypted form of the plaintext, but is unreadable to any human or computer without the proper Decryption Algorithm, which is based on a private key. Our asymmetric key algorithms ensure that the private key, and therefore the decryption process, cannot be derived from the public key used to encrypt the data in the first place. 
+Applying an encryption algorithm (or cipher) to some plaintext results in the creation of a Ciphertext. The Ciphertext is encoded information that contains an encrypted form of the plaintext, but is unreadable to any human or computer without the proper Decryption Algorithm, which is based on a private key.
 
 ## Command Line Interface (CLI)
 
@@ -84,6 +86,10 @@ A type of Identity which is validated using a concatenated type and value of the
 
 The ability to ensure and maintain that some data has a known sender (one who cannot deny having sent the data) and has not been altered over its life-cycle. Data integrity is meant to safeguard data from any unintended changes to it as a result of storage, processing, transmission, malicious intent, or human error. Proper data integrity measures ensure that the data is accurate, consistent, and has a verifiable origin. It is vital to any system that sends or receives data, where privacy is concerned.
 
+## Decryption Algorithm
+
+Virgil utilizes state of the art decryption algorithms to ensure that the private key, and therefore the decryption process, cannot be derived from the public key used to encrypt the data in the first place. The decryption algorithm works in concert with the unique and unpredictable decryption key to change retrieve the plaintext from some ciphertext that was encrypted with the appropriate encryption algorithm and key.
+
 ## Decryption Key
 
 A private cryptographic key that is used to turn related ciphertext into plaintext. The decryption key serves as a parameter for the cryptographic algorithm used in decrypting some data. Decryption keys are easy to keep secret and secure. It’s also easy to change or revoke a key should it become compromised.
@@ -95,6 +101,10 @@ When two parties desire to communicate without some third-party knowing. This co
 ## Encrypted Storage
 
 The storage of data that is technically out in the open for anyone to access but unable to be read or understood by anyone except the holders of the appropriate cryptographic keys. Encryption must be end-to-end for any data to be stored safely.
+
+## Encrypting for Multiple Recipients
+
+Encryption requires the Virgil Card of the recipient, so that only the recipient’s Virgil Key can decrypt the message. For multiple recipients, the sender must have the Virgil Card of every recipient they intend to send a message to. The sender can find Virgil Cards for each recipient using Virgil Services, which she can then use to encrypt a message for each recipient, that can only be decrypted on an individual basis. 
 
 ## Global Virgil Card	
 
