@@ -150,7 +150,7 @@ Unencrypted data or text. This also refers to encrypted data that has already be
 
 ## Private Key	
 
-Private keys should never be stored verbatim or in plain text on a local computer. If you need to store a private key, you should use a secure key container, which will depend on your platform of choice. You also can use the Virgil Keys Service to store and synchronize private keys. This will allow you to easily synchronize private keys between clients’ devices and their applications.	
+A cryptographic key used to decrypt and sign data. Private Keys are generated with an associated Public Key. Anyone holding the Private Key is assumed to be the authorized owner, and therefore should be carefully guarded. Private keys should never be stored verbatim or in plain text on a local computer. If you need to store a private key, you should use a secure key container, which will depend on your platform of choice. You also can use Virgil Keys Service to store and synchronize private keys. This will allow you to easily synchronize private keys between clients’ devices and their applications.	
 
 ## Private Key Password	
 
