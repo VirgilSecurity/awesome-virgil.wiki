@@ -162,7 +162,7 @@ A Virgil Card is the main entity of the Public Keys Service, it includes the inf
 
 ## Public Key	
 
-A Public Key is an entity that is implicitly created by using the `POST /virgil-card` endpoint. A Public Key entity contains a list of associated Virgil Cards entities.	
+A cryptographic key that can be obtained by anyone and used to encrypt data that can only be decrypted by its associated Private Key. A Public Key cannot be used to create a secure digital signature, but it can be used to verify the digital signature of any data signed with its matching Private Key. The Public Key is generated at the same time as its associated Private Key and cannot be used to derive said Private Key. 
 
 ## Public Key ID	
 
@@ -196,9 +196,9 @@ This parameter is used to limit the lifetime of a confirmation token in seconds 
 
 An identity which hasn't passed the verify and confirm actions by the Identity service.	
 	
-## Validation token	
+## Validation Token	
 
-A validation token is used to prevent unauthorized card registration. The validation token is generated based on the Application's Private Key and Client Identity. The global ValidationToken is used for creating global Cards. The global ValidationToken can be obtained only by checking the ownership of the Identity on the Virgil Identity Service. The private ValidationToken is used for creating Private Cards. The private ValidationToken can be generated on the developer’s side, using their own service for verification, instead of the Virgil Identity Service. Developers can also completely avoid verification, by generating a validation token using the app’s Private Key created on our Developer portal.	
+A validation token is used to prevent unauthorized card registration. The Validation Token is generated based on the Application's Private Key and Client Identity. The global Validation Token is used for creating global Cards. The global Validation Token can be obtained only by checking the ownership of the Identity on the Virgil Identity Service. The private Validation Token is used for creating Private Cards. The private Validation Token can be generated on the developer’s side, using their own service for verification, instead of the Virgil Identity Service. Developers can also completely avoid verification, by generating a validation token using the app’s Private Key created on our Developer portal.	
 
 ## Virgil Card	
 
